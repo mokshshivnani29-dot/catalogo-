@@ -14,11 +14,11 @@
 <link rel="icon" href="icon-192.png">
 <title>Nathsiv Trade S.L. · Catálogo</title>
 <style>
-@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(f/inter-latin-400-normal.woff2) format('woff2')}
-@font-face{font-family:Inter;font-weight:500;font-display:swap;src:url(f/inter-latin-500-normal.woff2) format('woff2')}
-@font-face{font-family:Inter;font-weight:600;font-display:swap;src:url(f/inter-latin-600-normal.woff2) format('woff2')}
-@font-face{font-family:Inter;font-weight:700;font-display:swap;src:url(f/inter-latin-700-normal.woff2) format('woff2')}
-@font-face{font-family:Inter;font-weight:800;font-display:swap;src:url(f/inter-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(inter-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Inter;font-weight:500;font-display:swap;src:url(inter-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:Inter;font-weight:600;font-display:swap;src:url(inter-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:Inter;font-weight:700;font-display:swap;src:url(inter-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:Inter;font-weight:800;font-display:swap;src:url(inter-latin-800-normal.woff2) format('woff2')}
 :root{--hd:#0f1b3a;--navy:#17295a;--navy2:#22397a;--navyt:#eef2fb;--gold:#b8975a;--gold2:#d9c08a;
   --bg:#f3f4f7;--card:#fff;--line:#e6e8ee;--line2:#f0f1f5;--ink:#0f172a;--ink2:#344054;--soft:#667085;--soft2:#98a2b3;
   --ok:#15803d;--okbg:#ecfdf3;--err:#b42318;--errbg:#fef3f2;--warn:#b54708;--warnbg:#fffaeb;--blue:#1f6fe0;
@@ -549,7 +549,7 @@ const days=t=>Math.floor((Date.now()-t)/864e5);
 const ago=t=>{const d=days(t);return d<=0?'hoy':d===1?'ayer':`hace ${d} días`};
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const fine=()=>matchMedia('(pointer:fine)').matches;
-const sprite=n=>{const k=(n-1)%25,sh=Math.floor((n-1)/25);return `background-image:url(s/${String(sh).padStart(2,'0')}.jpg);background-position:${(k%5)*25}% ${Math.floor(k/5)*25}%`};
+const sprite=n=>{const k=(n-1)%25,sh=Math.floor((n-1)/25);return `background-image:url(${String(sh).padStart(2,'0')}.jpg);background-position:${(k%5)*25}% ${Math.floor(k/5)*25}%`};
 const hasImg=n=>n>=1&&n<=1049&&!(byN[n]&&byN[n].ni);
 const im=(n,cls='im')=>hasImg(n)?`<span class="${cls}" role="img" aria-label="Foto ${n}" style="${sprite(n)}"></span>`:`<span class="${cls} no" role="img" aria-label="Sin foto"></span>`;
 const STATUSES=['Pendiente','Confirmado','Preparado','Enviado'];
