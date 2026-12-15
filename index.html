@@ -851,7 +851,7 @@ const days=t=>Math.floor((Date.now()-t)/864e5);
 const ago=t=>{const d=days(t);return d<=0?'hoy':d===1?'ayer':`hace ${d} días`};
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const fine=()=>matchMedia('(pointer:fine)').matches;
-const sprite=n=>{const k=(n-1)%12,sh=Math.floor((n-1)/12);return `background-image:url(p/${sh}.webp);background-size:400% 300%;background-position:${(k%4)*100/3}% ${Math.floor(k/4)*50}%`};
+const sprite=n=>{const k=(n-1)%12,sh=Math.floor((n-1)/12);return `background-image:url(${sh}.webp);background-size:400% 300%;background-position:${(k%4)*100/3}% ${Math.floor(k/4)*50}%`};
 const NIMG=1148;const hasImg=n=>n>=1&&n<=NIMG&&!(n<=1090&&byN[n]&&byN[n].ni);
 /* foto del color elegido (si el artículo tiene fotos por color) */
 const imN=(p,code)=>p&&p.vi&&p.vi[code]?p.vi[code]:(p?p.n:0);
@@ -1974,7 +1974,7 @@ addEventListener('unhandledrejection',()=>{if(Date.now()-lastErrT<10000)return;l
 /* ---------- start ---------- */
 applyTheme();
 /* splash: ver script junto a #splash */
-if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>setTimeout(()=>{try{const c=navigator.connection;if(c&&(c.saveData||/2g/.test(c.effectiveType||'')))return;navigator.serviceWorker.ready.then(r=>{const a=[];for(let i=0;i<Math.ceil(NIMG/12);i++)a.push('p/'+i+'.webp');r.active&&r.active.postMessage({warm:a})})}catch(e){}},9000));
+if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>setTimeout(()=>{try{const c=navigator.connection;if(c&&(c.saveData||/2g/.test(c.effectiveType||'')))return;navigator.serviceWorker.ready.then(r=>{const a=[];for(let i=0;i<Math.ceil(NIMG/12);i++)a.push(i+'.webp');r.active&&r.active.postMessage({warm:a})})}catch(e){}},9000));
 if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>{r.addEventListener('updatefound',()=>{const w=r.installing;w&&w.addEventListener('statechange',()=>{if(w.state==='activated'&&navigator.serviceWorker.controller)toast('Hay una versión nueva de la aplicación','info',{label:'Actualizar',fn:()=>location.reload()})})})}).catch(()=>{}));
 setView(S.view||'grid');skeleton();stickNav();netUI();
 fetch('products.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
