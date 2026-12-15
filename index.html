@@ -753,7 +753,7 @@ body[class*=cth-] .ai.f5{background:var(--cbg2);color:var(--cacc)}
 .mrow{display:flex;gap:12px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x proximity}
 .mini{width:132px;flex:none;text-align:left;scroll-snap-align:start;display:flex;flex-direction:column;gap:3px}
 .mini .im{border-radius:12px;box-shadow:0 0 0 1px var(--line2);transition:box-shadow .15s}
-.mini:hover .im{box-shadow:0 0 0 1px var(--cacc2)}.mini.on .im{box-shadow:0 0 0 2px var(--cacc)}
+.mini:hover .im{box-shadow:0 0 0 1px var(--cacc2)}.mini.on .im{box-shadow:0 0 0 1.5px #987544}body.dark .mini.on .im{box-shadow:0 0 0 1.5px #C49A63}
 .ml{font-size:12.5px;font-weight:600;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mp{font-size:12.5px;color:var(--price);font-weight:600}
 @media(min-width:760px){
   .ov5{align-items:center;padding:24px}
@@ -2304,7 +2304,6 @@ function renderSheet(d,n,first){
     <div class="sref">Nº ${n}${p.r?` · Ref. ${esc(p.r)}`:''}${rk&&rk<=20?` · <span class="tp">#${rk} más vendido</span>`:''}</div>
     ${p.st?'<div class="sav"><i></i>En stock</div>':''}${p.dc?'<div class="warn" style="margin:8px 0">Producto descatalogado. Se conserva para consultar pedidos antiguos.</div>':''}
     <div class="spr" id="pPr">${eur(p.p)}</div>
-    ${F.length>1?`<div class="sblk"><div class="slbl">Acabado: <b id="pVn">${esc(A_(p).cols[0]||p.c)}</b> <span class="vcount">· ${F.length} acabados</span></div><div class="svar" id="pVar">${F.map(m=>{const q=byN[m];return `<button class="vd lg${m===n?' on':''}" data-vsw="${m}" style="--vc:${A_(q).sw||'#ccc'}" aria-label="${esc(varName(m))}" aria-pressed="${m===n}"><span class="tt">${esc(varName(m))}</span></button>`}).join('')}</div></div>`:''}
     ${p.cs.length&&!p.vi?`<div class="sblk"><div class="slbl">Modelo / color</div><div class="chips" id="pv">${p.cs.map((c,i)=>`<button class="chip" data-c="${esc(c)}" aria-pressed="${i===0}">${esc(c)}</button>`).join('')}</div></div>`:''}
     ${kf.length?`<div class="sblk"><div class="slbl">Características</div><ul class="kf">${kf.map(([k,t])=>`<li>${fi(k)}<span>${esc(t)}</span></li>`).join('')}</ul>
       ${(p.f||[]).length?`<details class="allsp"><summary>Ver todas las especificaciones</summary><dl>${[['Marca',p.b],['Modelo',p.c],['Nº catálogo',n],p.r&&['Referencia',p.r],p.k&&['Caja',p.k],p.e&&['EAN',p.e]].filter(Boolean).map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl><ul>${p.f.filter(x=>!/^Marca:/i.test(x)).map(x=>`<li>${fi(ficon(x))}<span>${esc(x)}</span></li>`).join('')}</ul></details>`:''}</div>`:''}
