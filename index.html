@@ -996,6 +996,41 @@ button.sdo:hover{background:var(--sdhv)}
 body.dark .sdhint{background:#3a342c}
 @keyframes hintIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion: reduce){.sdr,.hb i,.nav,.wrap,.sdbk,.sdhint{transition:none!important;animation:none!important}}
+body:has(#layer>*) .sdhint{display:none}
+
+/* ===================== v8 · buscar por imagen ===================== */
+.cam2 .i{width:20px;height:20px}
+.pn.vs8{max-width:980px}
+.vsT{flex:1;display:flex;align-items:center;gap:8px;font-family:var(--serif);font-size:21px;font-weight:600;color:var(--ink)}.vsT .i{color:var(--cacc);width:22px;height:22px}
+.vsb{padding:16px 18px 22px}
+.vsdz{border:1.5px dashed var(--line);border-radius:18px;padding:28px 18px;text-align:center;transition:background .15s,border-color .15s}
+.vsdz.dzon{background:var(--cbg2);border-color:var(--cacc)}
+.vsic{width:60px;height:60px;border-radius:30px;display:grid;place-items:center;margin:0 auto 10px;background:var(--cbg2);color:var(--cacc)}.vsic .i{width:28px;height:28px}
+.vsdz h3{margin:0 0 4px;font-family:var(--serif);font-size:24px;font-weight:600}.vsdz p{margin:0 auto 16px;max-width:460px;color:var(--soft);font-size:14px}
+.vsdz small{display:block;margin-top:12px;color:var(--soft);font-size:12.5px}
+.vsbt{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}.vsbt .btn{border-radius:26px}.vsbt .btn .i{width:20px;height:20px}
+.vsbt label.btn{cursor:pointer}
+.vscr .vsh{margin:0 0 10px;color:var(--soft);font-size:14px;text-align:center}
+.vscw{position:relative;width:fit-content;max-width:100%;margin:0 auto;touch-action:none;user-select:none;border-radius:12px;overflow:hidden;background:#000}
+.vscw img{display:block;max-width:100%;max-height:min(56vh,520px);width:auto;height:auto;opacity:.92}
+.vsbx{position:absolute;box-shadow:0 0 0 9999px rgba(0,0,0,.45);outline:2px solid #fff;border-radius:6px;cursor:move}
+.vsbx i{position:absolute;width:26px;height:26px;border:3px solid #D9B77F;background:transparent}
+.vsbx i[data-h=nw]{left:-4px;top:-4px;border-right:0;border-bottom:0;cursor:nwse-resize}.vsbx i[data-h=ne]{right:-4px;top:-4px;border-left:0;border-bottom:0;cursor:nesw-resize}
+.vsbx i[data-h=sw]{left:-4px;bottom:-4px;border-right:0;border-top:0;cursor:nesw-resize}.vsbx i[data-h=se]{right:-4px;bottom:-4px;border-left:0;border-top:0;cursor:nwse-resize}
+.vssc{max-width:420px;margin:14px auto 0}
+.vscr .vsbt{margin-top:14px}
+.vswk{display:flex;align-items:center;gap:16px;padding:20px 4px}.vswk img{width:110px;height:110px;object-fit:cover;border-radius:14px;flex:none}
+.vswk b{display:block;font-size:16px;margin-bottom:8px}.vswk small{display:block;margin-top:8px;color:var(--soft);font-size:12.5px}
+.vspg{height:6px;border-radius:3px;background:var(--line2);overflow:hidden}.vspg i{display:block;height:100%;width:6%;background:var(--cacc);border-radius:3px;transition:width .2s}
+.vshd{display:flex;align-items:center;gap:14px;padding-bottom:12px;border-bottom:1px solid var(--line2)}
+.vshd img{width:88px;height:88px;object-fit:cover;border-radius:12px;flex:none;box-shadow:0 0 0 1px var(--line2)}
+.vshd small{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}.vshd b{display:block;font-size:17px;margin:2px 0}.vshd span{font-size:12.5px;color:var(--soft)}
+.vsh3{font-family:var(--serif);font-weight:600;font-size:21px;margin:16px 0 10px}.vsh3 span{display:block;font-family:inherit;font-size:12.5px;font-weight:400;color:var(--soft);font-family:Inter,system-ui,sans-serif}
+.vsg{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:16px 12px!important}
+@media(min-width:620px){.vsg{grid-template-columns:repeat(3,minmax(0,1fr))!important}}@media(min-width:900px){.vsg{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+.vstag{align-self:flex-start;font-size:10.5px;font-weight:700;letter-spacing:.04em;border-radius:7px;padding:2px 7px;margin-bottom:5px}
+.vstag.ok{background:var(--okbg);color:var(--ok)}.vstag.vi{background:var(--cbg2);color:var(--cacc)}.vstag.fm{background:var(--warnbg);color:var(--warn)}
+.vsfoot{margin-top:20px}
 
 </style>
 </head>
@@ -1235,10 +1270,11 @@ const SECS=[['sel','Selección','link'],['col','Colección','layers'],['all','To
 const API='https://script.google.com/macros/s/AKfycbxIZwMlbuPfPTrHMw6pbigfFZPxbIohc-kkID_kabl3j7U32Fda5muAs6S_oiKSM1v0/exec';const HAS_API=API.startsWith('https');
 const OM='data:image/png;base64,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';
 const INACTIVE=60;
-const APP_VERSION='4.3.0';
+const APP_VERSION='4.4.0';
 const SUPPORT={email:'__SUPPORT_EMAIL__',whatsapp:'__SUPPORT_WA__',phone:'__SUPPORT_PHONE__'};
 Object.keys(SUPPORT).forEach(k=>{if(/^__/.test(SUPPORT[k]))SUPPORT[k]=''});
 const CHANGELOG=[
+ {v:'4.4.0',d:'16/12/2026',t:'Buscar por imagen',l:['Nuevo icono de cámara en el buscador: haz una foto y encuentra el modelo o los más parecidos','Lee las referencias escritas en la foto y las marca como verificadas','Funciona en el propio dispositivo: la foto no se guarda ni se envía']},
  {v:'4.3.0',d:'16/12/2026',t:'Menú lateral',l:['Pulsa el logo de Nathsiv (☰ Menú) para abrir la navegación','En ordenador el menú se queda abierto al lado del catálogo mientras trabajas','Inicio, relojería, otros productos, descubrir y área profesional en un solo sitio']},
  {v:'4.2.0',d:'16/12/2026',t:'Menú, marcas y modo catálogo',l:['Nuevo menú con colecciones, otros productos, descubrir y área profesional','Selector de marcas en cada colección y categoría','Anterior y siguiente dentro de la ficha (también con flechas del teclado y deslizando)','Barra inferior en el móvil: Inicio, Buscar, Favoritos, Pedido y Más','Modo catálogo: hojea los productos como un catálogo impreso']},
  {v:'4.1.0',d:'16/12/2026',t:'Catálogo boutique',l:['Tarjetas más limpias: marca y colección, modelo, nº, precio y botón + compacto','Nueva ficha de producto en dos columnas con características con iconos','Acabados de color: cambia de variante sin cerrar la ficha','Cabecera propia para cada colección y colores de colección','Filtros visuales: tipo, color, correa, tamaño, precio y más','Nuevo tridente en la animación de entrada']},
@@ -2817,6 +2853,105 @@ setTimeout(()=>{if(S.sdHint||sdOpen)return;document.body.insertAdjacentHTML('bef
   const h=$('sdHint');const r=$('sdBtn').getBoundingClientRect();h.style.left=Math.max(8,r.left)+'px';h.style.top=(r.bottom+8)+'px';
   h.querySelector('.sdhg').onclick=()=>sdSet(true);h.querySelector('.sdhx').onclick=()=>sdHintOff(true);
   addEventListener('scroll',function f(){if(scrollY>120){const x=$('sdHint');if(x)x.style.opacity=0;removeEventListener('scroll',f)}},{passive:true})},3800);
+
+/* ===================== v8 · Buscar por imagen (MobileCLIP en el dispositivo + OCR) ===================== */
+const VIS_TJS='https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1/dist/transformers.min.js';
+const VIS_TESS='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
+const VIS={loading:null,model:null,proc:null,RI:null,idx:null,V:null,tess:null};
+const camI='<path d="M4 8.5A1.5 1.5 0 0 1 5.5 7h2.2l1.5-2h5.6l1.5 2h2.2A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5z"/><circle cx="12" cy="12.8" r="3.6"/>';
+$('qMic').insertAdjacentHTML('beforebegin',`<button type="button" class="ib cam2" id="qCam" aria-label="Buscar por imagen" title="Buscar por imagen">${SV(camI)}</button>`);
+$('qCam').onclick=()=>openVis();
+function visLoad(onp){if(VIS.model)return Promise.resolve();
+  if(!VIS.loading)VIS.loading=(async()=>{
+    const [T,ij,ib]=await Promise.all([import(VIS_TJS),fetch('vis-index.json').then(r=>{if(!r.ok)throw new Error('idx');return r.json()}),fetch('vis-index.bin').then(r=>{if(!r.ok)throw new Error('idx');return r.arrayBuffer()})]);
+    VIS.idx=ij;VIS.V=new Int8Array(ib);VIS.RI=T.RawImage;T.env.allowLocalModels=false;
+    VIS.proc=await T.AutoProcessor.from_pretrained(ij.model);
+    VIS.model=await T.CLIPVisionModelWithProjection.from_pretrained(ij.model,{dtype:ij.dtype,device:'wasm',progress_callback:onp});
+  })().catch(e=>{VIS.loading=null;throw e});
+  return VIS.loading}
+function visTess(){if(VIS.tess)return VIS.tess;VIS.tess=new Promise((ok,ko)=>{if(window.Tesseract)return ok(window.Tesseract);const s=document.createElement('script');s.src=VIS_TESS;s.onload=()=>ok(window.Tesseract);s.onerror=()=>{VIS.tess=null;ko(new Error('ocr'))};document.head.appendChild(s)});return VIS.tess}
+async function visEmbed(canvas){const blob=await new Promise(r=>canvas.toBlob(r,'image/jpeg',.92));const img=await VIS.RI.fromBlob(blob);const out=await VIS.model(await VIS.proc(img));const q=Float32Array.from(out.image_embeds.data);let s=0;for(const x of q)s+=x*x;s=Math.sqrt(s)||1;for(let i=0;i<q.length;i++)q[i]/=s;return q}
+function visScore(q,scope){const {nums,dim,scale}=VIS.idx,V=VIS.V,out=[];for(let i=0;i<nums.length;i++){const n=nums[i];if(scope&&!scope.has(n))continue;let d=0;const o=i*dim;for(let k=0;k<dim;k++)d+=V[o+k]*q[k];out.push([d/scale,n])}return out.sort((a,b)=>b[0]-a[0])}
+const cmpC=s=>String(s||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+function visOcrMatch(text){const T=String(text||'').toUpperCase();const toks=T.split(/[^A-Z0-9-]+/).filter(t=>t.length>=4);
+  const cands=new Set();toks.forEach((t,i)=>{cands.add(cmpC(t));if(toks[i+1])cands.add(cmpC(t+toks[i+1]))});
+  const exact0=[],famN=new Set(),brandsF=new Set(),candA=[...cands];const exact=[];
+  ['CASIO','TIMEMARK','SAMI'].forEach(b=>{if(T.includes(b))brandsF.add(b)});
+  P.forEach(p=>{if(p.dc)return;const codes=[p.c,...(p.cs||[])].map(cmpC).filter(c=>c.length>=6&&/\d/.test(c)&&/[A-Z]/.test(c));
+    const hit=codes.filter(c=>cands.has(c)||candA.some(t=>t.startsWith(c)&&t.length-c.length<=2&&/^[A-Z]+$/.test(t.slice(c.length))));
+    if(hit.length)exact0.push([p.n,Math.max(...hit.map(c=>c.length))]);
+    else{const k=famKey(p);if(k){const f=cmpC(k.slice(2));if(f.length>=4&&cands.has(f))famN.add(p.n)}}});
+  {const mx=Math.max(0,...exact0.map(x=>x[1]));exact0.filter(x=>x[1]===mx).forEach(x=>exact.push(x[0]))}
+  return {exact,fam:[...famN],brands:[...brandsF],text:T.replace(/\s+/g,' ').trim().slice(0,160)}}
+
+function openVis(){
+  const inSecNow=!homeMode&&!['all','fav','sel','col','dc'].includes(sec);
+  const secName=sec==='ec'&&ecInfo(ecId)?ecInfo(ecId).t:EC_CAT.some(x=>x.k===sec)?ecInfo(sec).t:(SECS.find(s=>s[0]===sec)||[])[1]||'';
+  const st={img:null,url:null,crop:null,scope:inSecNow?'sec':'all'};
+  const d=layer(`<div class="pn vs8" role="dialog" aria-modal="true" aria-label="Buscar por imagen"><div class="sh5"><span class="vsT">${SV(camI)}Buscar por imagen</span><button class="xb5" data-x aria-label="Cerrar">${ico('x')}</button></div><div class="vsb" id="vsb"></div></div>`,'ov ov5 ov8');
+  const B=d.querySelector('#vsb');const fileIn=(cap)=>`<input type="file" accept="image/*"${cap?' capture="environment"':''} hidden>`;
+  d.onclick=e=>{if(e.target===d||e.target.closest('[data-x]'))back()};
+  const pickFile=f=>{if(!f||!/^image\//.test(f.type||'image/'))return toast('Ese archivo no es una imagen','err');loadImg(f)};
+  const onPaste=e=>{if(!d.isConnected)return document.removeEventListener('paste',onPaste);const f=[...(e.clipboardData?.files||[])].find(x=>/^image\//.test(x.type));if(f){e.preventDefault();pickFile(f)}};
+  document.addEventListener('paste',onPaste);
+  function step1(msg){if(st.url){URL.revokeObjectURL(st.url);st.url=null}st.img=null;
+    B.innerHTML=`<div class="vsdz" id="vsdz"><div class="vsic">${SV(camI)}</div><h3>Haz una foto o sube una imagen</h3><p>Encontramos el mismo modelo o los más parecidos del catálogo. La foto no se guarda ni sale de tu dispositivo.</p>
+     <div class="vsbt"><label class="btn pri lg">${SV(camI)}Hacer foto${fileIn(true)}</label><label class="btn sec lg">${ico('upload')}Subir de la galería${fileIn(false)}</label>${navigator.clipboard&&navigator.clipboard.read?`<button class="btn sec lg" id="vsPaste">${ico('copy')}Pegar imagen</button>`:''}</div>
+     <small>${fine()?'También puedes arrastrar una imagen aquí o pegarla con Ctrl+V.':'Consejo: enfoca de frente y que el producto ocupe casi toda la foto.'}</small>${msg?`<div class="warn" style="margin-top:12px">${msg}</div>`:''}</div>`;
+    B.querySelectorAll('input[type=file]').forEach(i=>i.onchange=()=>pickFile(i.files[0]));
+    const pb=B.querySelector('#vsPaste');if(pb)pb.onclick=async()=>{try{const it=await navigator.clipboard.read();for(const c of it){const t=c.types.find(x=>x.startsWith('image/'));if(t)return pickFile(new File([await c.getType(t)],'pegada',{type:t}))}toast('No hay ninguna imagen copiada','info')}catch(e){toast('El navegador no deja leer el portapapeles. Usa Ctrl+V.','info')}};
+    const dz=B.querySelector('#vsdz');['dragenter','dragover'].forEach(k=>dz.addEventListener(k,e=>{e.preventDefault();dz.classList.add('dzon')}));['dragleave','drop'].forEach(k=>dz.addEventListener(k,e=>{e.preventDefault();dz.classList.remove('dzon')}));
+    dz.addEventListener('drop',e=>{const f=[...(e.dataTransfer?.files||[])].find(x=>/^image\//.test(x.type));if(f)pickFile(f)});
+    visLoad().catch(()=>{});visTess().catch(()=>{});
+  }
+  function loadImg(f){const url=URL.createObjectURL(f);const im=new Image();im.onload=()=>{st.img=im;st.url=url;step2()};im.onerror=()=>{URL.revokeObjectURL(url);toast('No se ha podido abrir la imagen','err')};im.src=url}
+  function step2(){const im=st.img;
+    B.innerHTML=`<div class="vscr"><p class="vsh">Ajusta el recuadro para que quede solo el producto.</p><div class="vscw" id="vscw"><img src="${st.url}" alt="Foto para buscar" draggable="false"><div class="vsbx" id="vsbx"><i data-h="nw"></i><i data-h="ne"></i><i data-h="sw"></i><i data-h="se"></i></div></div>
+     ${inSecNow?`<div class="segm vssc" id="vssc"><button data-sc="sec" aria-pressed="${st.scope==='sec'}">En ${esc(secName)}</button><button data-sc="all" aria-pressed="${st.scope==='all'}">En todo el catálogo</button></div>`:''}
+     <div class="vsbt"><button class="btn sec" id="vsOther">${ico('back')}Otra foto</button><button class="btn pri lg" id="vsGo">${ico('search')}Buscar</button></div></div>`;
+    const w=B.querySelector('#vscw'),bx=B.querySelector('#vsbx');let R={x:.06,y:.06,w:.88,h:.88};
+    const put=()=>{bx.style.left=R.x*100+'%';bx.style.top=R.y*100+'%';bx.style.width=R.w*100+'%';bx.style.height=R.h*100+'%'};put();
+    let drag=null;bx.addEventListener('pointerdown',e=>{e.preventDefault();bx.setPointerCapture(e.pointerId);const r=w.getBoundingClientRect();drag={h:e.target.dataset.h||'m',x:e.clientX,y:e.clientY,R:{...R},W:r.width,H:r.height}});
+    bx.addEventListener('pointermove',e=>{if(!drag)return;const dx=(e.clientX-drag.x)/drag.W,dy=(e.clientY-drag.y)/drag.H,o=drag.R,m=.08;let {x,y,w:ww,h}=o;
+      if(drag.h==='m'){x=Math.min(1-ww,Math.max(0,o.x+dx));y=Math.min(1-h,Math.max(0,o.y+dy))}
+      else{if(drag.h.includes('w')){x=Math.min(o.x+o.w-m,Math.max(0,o.x+dx));ww=o.x+o.w-x}if(drag.h.includes('e')){ww=Math.max(m,Math.min(1-o.x,o.w+dx))}if(drag.h.includes('n')){y=Math.min(o.y+o.h-m,Math.max(0,o.y+dy));h=o.y+o.h-y}if(drag.h.includes('s')){h=Math.max(m,Math.min(1-o.y,o.h+dy))}}
+      R={x,y,w:ww,h};put()});
+    ['pointerup','pointercancel'].forEach(k=>bx.addEventListener(k,()=>drag=null));
+    const sc=B.querySelector('#vssc');if(sc)sc.onclick=e=>{const b=e.target.closest('[data-sc]');if(!b)return;st.scope=b.dataset.sc;sc.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))};
+    B.querySelector('#vsOther').onclick=()=>step1();
+    B.querySelector('#vsGo').onclick=()=>{const c=document.createElement('canvas');const sx=R.x*im.naturalWidth,sy=R.y*im.naturalHeight,sw=R.w*im.naturalWidth,sh=R.h*im.naturalHeight;const k=Math.min(1,1024/Math.max(sw,sh));c.width=Math.max(1,Math.round(sw*k));c.height=Math.max(1,Math.round(sh*k));const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(im,sx,sy,sw,sh,0,0,c.width,c.height);run(c)}}
+  async function run(c){const thumb=c.toDataURL('image/jpeg',.8);
+    B.innerHTML=`<div class="vswk"><img src="${thumb}" alt="Tu foto"><div><b id="vsMsg">Analizando la foto…</b><div class="vspg"><i id="vsBar"></i></div><small id="vsSub">${VIS.model?'':'La primera vez se descarga el reconocimiento de imágenes (unos 23 MB). Después queda guardado en este dispositivo.'}</small></div></div>`;
+    const bar=B.querySelector('#vsBar'),msg=B.querySelector('#vsMsg');const files={};
+    try{if(!VIS.model&&!navigator.onLine)throw new Error('offline');
+      await visLoad(p=>{if(p.status==='progress'&&p.total){files[p.file]=[p.loaded,p.total];let a=0,b=0;Object.values(files).forEach(([x,y])=>{a+=x;b+=y});bar.style.width=Math.round(a/b*100)+'%';msg.textContent=`Preparando el reconocimiento… ${Math.round(a/b*100)} %`}});
+      msg.textContent='Comparando con el catálogo…';bar.style.width='100%';
+      const q=await visEmbed(c);
+      const scope=st.scope==='sec'&&inSecNow?new Set(P.filter(p=>inSec._base(p)).map(p=>p.n)):new Set(P.filter(p=>!p.dc&&!p.h).map(p=>p.n));
+      const sc=visScore(q,scope);results(thumb,sc,null,c,scope);
+    }catch(e){console.error(e);step1(e.message==='offline'||!navigator.onLine?'La búsqueda por imagen necesita conexión a internet la primera vez (para descargar el reconocimiento). El resto de la aplicación sigue funcionando sin conexión.':e.message==='idx'?'Falta el índice de fotos del catálogo (vis-index.json y vis-index.bin). Súbelos junto con la web.':'No se ha podido analizar la foto. Inténtalo de nuevo.')}}
+  function results(thumb,sc,ocr,c,scope){
+    const top=sc.slice(0,24),best=top[0],gap=top[1]?best[0]-top[1][0]:1;
+    let ex=(ocr&&ocr.exact||[]).filter(n=>scope.has(n));
+    const famSet=new Set((ocr&&ocr.fam)||[]);
+    let vis=top.map(x=>x[1]);
+    if(famSet.size){const f=sc.filter(x=>famSet.has(x[1])).slice(0,6).map(x=>x[1]);vis=[...f,...vis.filter(n=>!f.includes(n))]}
+    vis=vis.filter(n=>!ex.includes(n)).slice(0,18);
+    const card=(n,tag)=>{const h=cardH(byN[n]);return tag?h.replace('<div class="bodyc">',`<div class="bodyc"><span class="vstag ${tag[0]}">${tag[1]}</span>`):h};
+    B.innerHTML=`<div class="vsres"><div class="vshd"><img src="${thumb}" alt="Tu foto"><div><small>Tu foto</small><b>${ex.length?'Hemos leído una referencia del catálogo':'Modelos parecidos del catálogo'}</b><span id="vsOcr">${ocr?(ocr.exact.length?'Referencia leída en la foto y encontrada en el catálogo.':'Modelo leído en la foto: se muestran primero sus versiones.'):'Buscando referencias escritas en la foto…'}</span></div></div>
+     ${ex.length?`<h3 class="vsh3">Coincidencia por referencia <span>verificada: el código aparece en la foto</span></h3><div class="grid vsg">${ex.map(n=>card(n,['ok','Referencia verificada'])).join('')}</div>`:''}
+     <h3 class="vsh3">Parecidos por imagen <span>ordenados por similitud visual · no garantiza que sea el mismo modelo</span></h3>
+     <div class="grid vsg">${vis.map((n,i)=>card(n,i===0&&!ex.length&&gap>=.03?['vi','Muy parecido']:famSet.has(n)?['fm','Modelo leído en la foto']:null)).join('')}</div>
+     <div class="vsbt vsfoot"><button class="btn sec" id="vsAgain">${SV(camI)}Buscar con otra foto</button><button class="btn sec" id="vsCat">${ico('filter')}Ver en el catálogo y filtrar</button></div></div>`;
+    B.querySelector('#vsAgain').onclick=()=>step1();
+    B.querySelector('#vsCat').onclick=async()=>{const nums=[...ex,...vis];await closeAllLayers();SEL={nums,title:'Parecidos a tu foto'};leaveHome();sec='sel';query='';$('q').value='';compute();scrollTo({top:0})};
+    if(!ocr)visTess().then(async Tz=>{if(!d.isConnected)return;const g=document.createElement('canvas');const k=Math.min(2.2,1600/Math.max(c.width,c.height));g.width=c.width*k;g.height=c.height*k;const x=g.getContext('2d');x.filter='grayscale(1) contrast(1.4)';x.drawImage(c,0,0,g.width,g.height);
+      const r=await Tz.recognize(g,'eng');const o=visOcrMatch(r.data.text);if(!d.isConnected)return;
+      if(o.exact.length||o.fam.length)results(thumb,o.brands.length?sc.map(([s,n])=>[s+(o.brands.includes(normB(byN[n]?.b))?.01:0),n]).sort((a,b)=>b[0]-a[0]):sc,o,c,scope);
+      else{const el=B.querySelector('#vsOcr');if(el)el.textContent='No se ve ninguna referencia del catálogo escrita en la foto; resultados por parecido visual.'}}).catch(()=>{const el=B.querySelector('#vsOcr');if(el)el.textContent='La lectura de texto no está disponible ahora.'});
+  }
+  step1();
+}
 
 /* ---------- start ---------- */
 applyTheme();
