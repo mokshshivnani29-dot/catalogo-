@@ -1,4 +1,4 @@
-const V='nathsiv-v4.2.0-gh';
+const V='nathsiv-v4.3.0-gh';
 const IMG='nathsiv-fotos-1'; // las fotos no se vuelven a descargar al cambiar de versión
 const CORE=['./', 'index.html', 'products.json', 'jspdf.umd.min.js', 'xlsx.js', 'zxing.js', 'brand.svg', 'brand_om.svg', 'home-vintage.webp', 'home-sport.webp', 'home-fem.webp', 'home-classic.webp', 'home-desp.webp', 'home-pared.webp', 'home-calc.webp', 'home-meteo.webp', 'f/cinzel-latin-600-normal.woff2', 'f/cormorant-garamond-latin-600-normal.woff2', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'f/inter-latin-400-normal.woff2', 'f/inter-latin-500-normal.woff2', 'f/inter-latin-600-normal.woff2', 'f/inter-latin-700-normal.woff2', 'f/inter-latin-800-normal.woff2'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)))});
