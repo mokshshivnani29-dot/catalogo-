@@ -1,8 +1,8 @@
-// Nathsiv · service worker · versión 4.5.0 (2fad261add) — generado automáticamente
-const V='nathsiv-b2fad261add';
+// Nathsiv · service worker · versión 4.6.0 (1d78c9c33e) — generado automáticamente
+const V='nathsiv-b1d78c9c33e';
 const IMG='nathsiv-fotos-1'; // las fotos no se vuelven a descargar al cambiar de versión
-const CORE=['./', 'index.html', 'products.json', 'jspdf.umd.min.js', 'xlsx.js', 'zxing.js', 'brand.svg', 'brand_om.svg', 'home-vintage.webp', 'home-sport.webp', 'home-fem.webp', 'home-classic.webp', 'home-desp.webp', 'home-pared.webp', 'home-calc.webp', 'home-meteo.webp', 'f/cinzel-latin-600-normal.woff2', 'f/cormorant-garamond-latin-600-normal.woff2', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'f/inter-latin-400-normal.woff2', 'f/inter-latin-500-normal.woff2', 'f/inter-latin-600-normal.woff2', 'f/inter-latin-700-normal.woff2', 'f/inter-latin-800-normal.woff2'];
-self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>Promise.all(CORE.map(u=>fetch(new Request(u,{cache:'reload'})).then(r=>{if(!r.ok)throw new Error(u);return c.put(u,r)})))).then(()=>{if(!self.registration.active)return self.skipWaiting()}))});
+const CORE=['./', 'index.html', 'products.json', 'jspdf.umd.min.js', 'xlsx.js', 'zxing.js', 'brand.svg', 'brand_om.svg', 'home-vintage.webp', 'home-sport.webp', 'home-fem.webp', 'home-classic.webp', 'home-desp.webp', 'home-pared.webp', 'home-calc.webp', 'home-meteo.webp', 'tri.webp', 'cover-vintage.webp', 'cover-sport.webp', 'cover-fem.webp', 'cover-classic.webp', 'cinzel-latin-600-normal.woff2', 'cormorant-garamond-latin-600-normal.woff2', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'inter-latin-400-normal.woff2', 'inter-latin-500-normal.woff2', 'inter-latin-600-normal.woff2', 'inter-latin-700-normal.woff2', 'inter-latin-800-normal.woff2'];
+self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>Promise.all(CORE.map(u=>fetch(new Request(u,{cache:'reload'})).then(r=>{if(r.ok)return c.put(u,r)}).catch(()=>{})))).then(()=>{if(!self.registration.active)return self.skipWaiting()}))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>/^nathsiv-(v|b)/.test(k)&&k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 let warming=false;
 self.addEventListener('message',e=>{const d=e.data||{};if(d.type==='SKIP_WAITING'){self.skipWaiting();return}const a=d.warm;if(!a||warming)return;warming=true;
